@@ -1,0 +1,34 @@
+# Node/Vite
+node_modules/
+dist/
+.vite/
+.vscode/
+.DS_Store
+.zed/
+
+# Composer
+/vendor/
+composer.lock
+
+# OS / Editor junk
+*.log
+*.tmp
+*.swp
+*.swo
+*.bak
+Thumbs.db
+ehthumbs.db
+*.sublime-project
+*.sublime-workspace
+
+# WordPress uploads/cache (if mistakenly placed)
+uploads/
+cache/
+
+# Local dev (optional)
+.env
+.env.*
+local.json
+
+# MacOS specific
+Icon?

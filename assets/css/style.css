@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@source "../../*.php";
+@source "../../partials";
+@source "../../blocks";
+@source "../../app";
+
+@theme {
+    --color-primary: #09353B;
+}
+
+/* Inner content container for custom blocks */
+@utility container-content {
+    max-width: var(--wp--style--global--content-size, 1160px);
+    margin-inline: auto;
+    padding-inline: 15px;
+}
+
+@utility container-wide {
+    max-width: var(--wp--style--global--wide-size, 1496px);
+    margin-inline: auto;
+    padding-inline: 15px;
+}
+
+@layer utilities {
+    /* Constrain normal blocks (ACF blocks manage their own width via .container-content) */
+    .wp-block-post-content > :not([class*="wp-block-acf-"]) {
+        max-width: var(--wp--style--global--content-size, 1150px);
+        margin-left: auto !important;
+        margin-right: auto !important;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    /* Wide alignment */
+    .wp-block-post-content > .alignwide {
+        max-width: var(--wp--style--global--wide-size, 1496px);
+    }
+
+    /* Full alignment */
+    .wp-block-post-content > .alignfull {
+        max-width: none;
+        margin-left: 0;
+        margin-right: 0;
+        padding-left: unset;
+        padding-right: unset;
+    }
+
+    .wp-block {
+        max-width: var(--wp--style--global--content-size);
+    }
+
+    .wp-block[data-align="wide"] {
+        max-width: var(--wp--style--global--wide-size);
+    }
+
+    .wp-block[data-align="full"] {
+        max-width: none;
+    }
+}

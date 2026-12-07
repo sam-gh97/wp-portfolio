@@ -1,0 +1,13 @@
+{
+    "autoload": {
+        "psr-4": {
+            "Boilerplate\\": "app/"
+        }
+    },
+
+    "require-dev": {
+      "php-stubs/wordpress-stubs": "^6.0",
+      "php-stubs/acf-pro-stubs": "^6.0",
+        "php-stubs/wordpress-globals": "^0.2.0"
+    }
+}

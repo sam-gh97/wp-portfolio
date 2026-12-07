@@ -1,0 +1,20 @@
+{
+  "name": "benchmark-boilerplate",
+  "version": "1.0.0",
+  "description": "Wordpress theme boilerplate",
+  "main": "app.js",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "author": "Sam Mills",
+  "license": "ISC",
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.11",
+    "alpinejs": "^3.14.9",
+    "tailwindcss": "^4.1.11",
+    "vite": "^7.0.4"
+  }
+}

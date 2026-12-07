@@ -1,0 +1,51 @@
+/* Desktop (default) */
+.padding-top-xl    { padding-top: 80px; }
+.padding-top-lg    { padding-top: 64px; }
+.padding-top-md    { padding-top: 48px; }
+.padding-top-sm    { padding-top: 20px; }
+
+.padding-bottom-xl { padding-bottom: 80px; }
+.padding-bottom-lg { padding-bottom: 64px; }
+.padding-bottom-md { padding-bottom: 48px; }
+.padding-bottom-sm { padding-bottom: 20px; }
+
+.margin-bottom-xl  { margin-bottom: 80px; }
+.margin-bottom-lg  { margin-bottom: 64px; }
+.margin-bottom-md  { margin-bottom: 48px; }
+.margin-bottom-sm  { margin-bottom: 20px; }
+
+/* Tablet */
+@media (max-width: 768px) {
+    .padding-top-xl    { padding-top: 64px; }
+    .padding-top-lg    { padding-top: 48px; }
+    .padding-top-md    { padding-top: 32px; }
+    .padding-top-sm    { padding-top: 16px; }
+
+    .padding-bottom-xl { padding-bottom: 64px; }
+    .padding-bottom-lg { padding-bottom: 48px; }
+    .padding-bottom-md { padding-bottom: 32px; }
+    .padding-bottom-sm { padding-bottom: 16px; }
+
+    .margin-bottom-xl  { margin-bottom: 64px; }
+    .margin-bottom-lg  { margin-bottom: 48px; }
+    .margin-bottom-md  { margin-bottom: 32px; }
+    .margin-bottom-sm  { margin-bottom: 16px; }
+}
+
+/* Mobile */
+@media (max-width: 478px) {
+    .padding-top-xl    { padding-top: 48px; }
+    .padding-top-lg    { padding-top: 32px; }
+    .padding-top-md    { padding-top: 24px; }
+    .padding-top-sm    { padding-top: 12px; }
+
+    .padding-bottom-xl { padding-bottom: 48px; }
+    .padding-bottom-lg { padding-bottom: 32px; }
+    .padding-bottom-md { padding-bottom: 24px; }
+    .padding-bottom-sm { padding-bottom: 12px; }
+
+    .margin-bottom-xl  { margin-bottom: 48px; }
+    .margin-bottom-lg  { margin-bottom: 32px; }
+    .margin-bottom-md  { margin-bottom: 24px; }
+    .margin-bottom-sm  { margin-bottom: 12px; }
+}
