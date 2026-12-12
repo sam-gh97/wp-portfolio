@@ -7,6 +7,7 @@ use Boilerplate\Services\BlockRegistrar;
 use Boilerplate\Services\OptionPages;
 use Boilerplate\Services\Search;
 use Boilerplate\Services\Security;
+use Boilerplate\Services\Media;
 use Boilerplate\PostTypes\PostTypeManager;
 use Boilerplate\Taxonomies\TaxonomyManager;
 
@@ -40,6 +41,7 @@ class Theme
         PostTypeManager::register();
         TaxonomyManager::register();
         Security::register();
+        Media::register();
 
         add_theme_support('post-thumbnails');
         add_theme_support('title-tag');

@@ -40,9 +40,22 @@ abstract class CustomPostType
             'show_in_rest' => true,
         ];
 
+        $options = static::$options;
+
+        $block_editor = $options['block_editor'] ?? null;
+        unset($options['block_editor']);
+
         $labels = array_merge($default_labels, static::$labels);
-        $args = array_merge($default_args, static::$options, ['labels' => $labels]);
+        $args = array_merge($default_args, $options, ['labels' => $labels]);
 
         register_post_type(static::$slug, $args);
+
+        if ($block_editor !== null) {
+            $slug = static::$slug;
+
+            add_filter('use_block_editor_for_post_type', function (bool $use, string $post_type) use ($slug, $block_editor): bool {
+                return $post_type === $slug ? (bool) $block_editor : $use;
+            }, 10, 2);
+        }
     }
 }

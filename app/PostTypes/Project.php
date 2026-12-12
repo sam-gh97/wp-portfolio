@@ -15,6 +15,10 @@ class Project extends CustomPostType
     protected static array $options = [
         'menu_icon' => 'dashicons-hammer',
         'hierarchical' => true,
-        'supports' => ['title', 'thumbnail', 'editor', 'page-attributes', 'excerpt'],
+        'supports' => ['title', 'thumbnail', 'page-attributes', 'excerpt'],
+        'block_editor' => false,
+        'rewrite' => [
+            'slug' => 'work',
+        ]
     ];
 }

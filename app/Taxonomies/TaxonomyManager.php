@@ -2,12 +2,12 @@
 
 namespace Boilerplate\Taxonomies;
 
-use Boilerplate\Taxonomies\Topic;
+use Boilerplate\Taxonomies\Skill;
 
 class TaxonomyManager
 {
     private static array $taxonomies = [
-        Topic::class,
+        Skill::class,
     ];
 
     public static function register(): void

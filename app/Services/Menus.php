@@ -11,6 +11,9 @@ class Menus
             'legal'  => 'Legal Menu',
             'footer' => 'Footer Menu',
         ]);
+
+        add_filter('nav_menu_css_class', [self::class, 'applyItemClasses'], 10, 4);
+        add_filter('nav_menu_link_attributes', [self::class, 'applyLinkClasses'], 10, 4);
     }
 
     public static function render(string $location, array $args = [])
@@ -29,5 +32,27 @@ class Menus
                 'fallback_cb' => false,
             ], $args)
         );
+    }
+
+    public static function applyItemClasses(array $classes, $item, \stdClass $args, int $depth): array
+    {
+        if (!empty($args->li_class)) {
+            $classes[] = $args->li_class;
+        }
+
+        return $classes;
+    }
+
+    public static function applyLinkClasses(array $atts, $item, \stdClass $args, int $depth): array
+    {
+        if (empty($args->link_class)) {
+            return $atts;
+        }
+
+        $atts['class'] = isset($atts['class'])
+            ? $atts['class'] . ' ' . $args->link_class
+            : $args->link_class;
+
+        return $atts;
     }
 }

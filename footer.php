@@ -1,13 +1,6 @@
-<?php
-    use Boilerplate\Services\Menus;
-?>
 
-            <footer class="footer">
-                <?php Menus::render('footer', ['container_class' => 'bg-indigo-400']); ?>
-
-                <div>
-                    <p>Copyright &copy; <?= get_bloginfo('title') ?></p>
-                </div>
+            <footer class="container-content py-6">
+                <?php get_template_part('partials/site/footer-links') ?>
 			</footer>
 		<?php wp_footer(); ?>
 	</body>

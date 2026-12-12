@@ -1,9 +1,10 @@
 import { resolve } from 'path';
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
+import fullReload from 'vite-plugin-full-reload'
 
 export default defineConfig({
-  plugins: [tailwindcss()],
+  plugins: [tailwindcss(), fullReload(['**/*.php', '!vendor/**'])],
   root: './',
   build: {
     manifest: true,

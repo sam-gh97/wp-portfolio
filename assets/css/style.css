@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 @source "../../*.php";
 @source "../../partials";
@@ -7,11 +8,17 @@
 
 @theme {
     --color-primary: #09353B;
+    --color-accent: var(--accent, #c1121f);
+
+    --font-display: "DM Sans", sans-serif;
+
+    --shadow-brutal: 0 4px 0 0 #000;
+    --shadow-less-brutal: 0 2px 0 0 #000;
 }
 
 /* Inner content container for custom blocks */
 @utility container-content {
-    max-width: var(--wp--style--global--content-size, 1160px);
+    max-width: var(--wp--style--global--content-size, 1024px);
     margin-inline: auto;
     padding-inline: 15px;
 }
@@ -57,4 +64,42 @@
     .wp-block[data-align="full"] {
         max-width: none;
     }
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+body {
+    font-family: var(--font-display);
+}
+
+.current-menu-item > a,
+.current-menu-ancestor > a {
+  position: relative;
+}
+.current-menu-item > a::after,
+.current-menu-ancestor > a::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  transform: translateX(-50%);
 }

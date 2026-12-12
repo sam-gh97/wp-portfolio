@@ -13,9 +13,21 @@ class BlockRegistrar
         add_filter('block_categories_all', [self::class, 'addCustomBlockCategory'], 10, 2);
 
         $blocks = [
-            'page-intro' => [
-                'title'       => 'Page Intro',
-                'description' => 'The page intro block.',
+            'project-list' => [
+                'title'       => 'Project List',
+                'description' => 'The project list block.',
+                'icon'        => 'format-image',
+            ],
+
+            'text-section' => [
+                'title'       => 'Text Section',
+                'description' => 'The text section block.',
+                'icon'        => 'format-image',
+            ],
+
+            'info-boxes' => [
+                'title'       => 'Info Boxes',
+                'description' => 'The info boxes block.',
                 'icon'        => 'format-image',
             ],
         ];

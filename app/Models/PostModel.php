@@ -46,8 +46,27 @@ class PostModel
         return get_the_post_thumbnail_url($this->post, $size);
     }
 
+    public function getAcfImage(string $name, string $size = 'medium', array $classes = []): string
+    {
+        $class_string = implode(' ', $classes);
+        $image_id = get_field($name, $this->post->ID);
+
+        if(!$image_id) {
+            return '';
+        }
+
+        return wp_get_attachment_image($image_id, $size, false, ['class' => $class_string]);
+    }
+
     public function getPermalink(): string
     {
         return get_permalink($this->post);
+    }
+
+    protected function getTerms(string $taxonomy): array
+    {
+        $terms = get_the_terms($this->post, $taxonomy);
+
+        return is_array($terms) ? $terms : [];
     }
 }

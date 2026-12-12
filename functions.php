@@ -9,3 +9,8 @@ if (file_exists($autoload)) {
 
 use Boilerplate\Theme;
 Theme::get_instance();
+
+add_filter('wp_speculation_rules_configuration', fn () => [
+    'mode'      => 'prerender',
+    'eagerness' => 'eager',
+]);
